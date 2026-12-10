@@ -1,0 +1,123 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<extension version="4.0" type="plugin" group="vmpayment" method="upgrade">
+    <name>VM Payment - OxPay Crypto Gateway</name>
+    <creationDate>2026-04-01</creationDate>
+    <author>OxWallet / OxLabs</author>
+    <authorUrl>https://oxwallet.app/oxpay</authorUrl>
+    <copyright>Copyright (C) 2026 OxWallet / OxLabs. All rights reserved.</copyright>
+    <license>MIT License (https://opensource.org/licenses/MIT)</license>
+    <version>1.0.0</version>
+    <description>VMPAYMENT_OXPAY_PLUGIN_DESC</description>
+
+    <files>
+        <filename plugin="oxpay">oxpay.php</filename>
+    </files>
+
+    <languages folder="language">
+        <language tag="en-GB">en-GB/plg_vmpayment_oxpay.ini</language>
+    </languages>
+
+    <vmconfig>
+        <fields name="params">
+            <fieldset name="basic" addfieldpath="/administrator/components/com_virtuemart/fields">
+                <field
+                    name="api_url"
+                    type="text"
+                    default="https://oxwallet.app"
+                    label="VMPAYMENT_OXPAY_API_URL"
+                    description="VMPAYMENT_OXPAY_API_URL_DESC"
+                />
+                <field
+                    name="api_key"
+                    type="password"
+                    default=""
+                    label="VMPAYMENT_OXPAY_API_KEY"
+                    description="VMPAYMENT_OXPAY_API_KEY_DESC"
+                />
+                <field
+                    name="webhook_secret"
+                    type="password"
+                    default=""
+                    label="VMPAYMENT_OXPAY_WEBHOOK_SECRET"
+                    description="VMPAYMENT_OXPAY_WEBHOOK_SECRET_DESC"
+                />
+                <field
+                    name="custody_mode"
+                    type="list"
+                    default=""
+                    label="VMPAYMENT_OXPAY_CUSTODY_MODE"
+                    description="VMPAYMENT_OXPAY_CUSTODY_MODE_DESC"
+                >
+                    <option value="">VMPAYMENT_OXPAY_CUSTODY_DEFAULT</option>
+                    <option value="non_custodial">VMPAYMENT_OXPAY_CUSTODY_NON_CUSTODIAL</option>
+                    <option value="custodial">VMPAYMENT_OXPAY_CUSTODY_CUSTODIAL</option>
+                </field>
+                <field
+                    name="replay_protection"
+                    type="radio"
+                    default="1"
+                    label="VMPAYMENT_OXPAY_REPLAY_PROTECTION"
+                    description="VMPAYMENT_OXPAY_REPLAY_PROTECTION_DESC"
+                >
+                    <option value="1">JYES</option>
+                    <option value="0">JNO</option>
+                </field>
+                <field
+                    name="status_pending"
+                    type="vmorderstate"
+                    scope="com_virtuemart"
+                    default="P"
+                    label="VMPAYMENT_OXPAY_STATUS_PENDING"
+                    description="VMPAYMENT_OXPAY_STATUS_PENDING_DESC"
+                />
+                <field
+                    name="status_success"
+                    type="vmorderstate"
+                    scope="com_virtuemart"
+                    default="C"
+                    label="VMPAYMENT_OXPAY_STATUS_SUCCESS"
+                    description="VMPAYMENT_OXPAY_STATUS_SUCCESS_DESC"
+                />
+                <field
+                    name="status_partial"
+                    type="vmorderstate"
+                    scope="com_virtuemart"
+                    default="U"
+                    label="VMPAYMENT_OXPAY_STATUS_PARTIAL"
+                    description="VMPAYMENT_OXPAY_STATUS_PARTIAL_DESC"
+                />
+                <field
+                    name="status_canceled"
+                    type="vmorderstate"
+                    scope="com_virtuemart"
+                    default="X"
+                    label="VMPAYMENT_OXPAY_STATUS_CANCELED"
+                    description="VMPAYMENT_OXPAY_STATUS_CANCELED_DESC"
+                />
+                <field
+                    name="countries"
+                    type="vmcountries"
+                    multiple="true"
+                    scope="com_virtuemart"
+                    default=""
+                    label="VMPAYMENT_OXPAY_COUNTRIES"
+                    description="VMPAYMENT_OXPAY_COUNTRIES_DESC"
+                />
+                <field
+                    name="min_amount"
+                    type="text"
+                    default=""
+                    label="VMPAYMENT_OXPAY_MIN_AMOUNT"
+                    description="VMPAYMENT_OXPAY_MIN_AMOUNT_DESC"
+                />
+                <field
+                    name="max_amount"
+                    type="text"
+                    default=""
+                    label="VMPAYMENT_OXPAY_MAX_AMOUNT"
+                    description="VMPAYMENT_OXPAY_MAX_AMOUNT_DESC"
+                />
+            </fieldset>
+        </fields>
+    </vmconfig>
+</extension>
